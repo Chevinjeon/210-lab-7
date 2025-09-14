@@ -41,3 +41,43 @@ std::string* reverseArray(std::string* arr, int n) {
     }
     return arr;
 }
+
+// Output the array elements separated by spaces (pointer arithmetic only).
+void displayArray(const std::string* arr, int n) {
+    const std::string* p   = arr;       // start
+    const std::string* end = arr + n;   // one-past-the-end
+    while (p < end) {
+        std::cout << *p << ' ';
+        ++p;
+    }
+    std::cout << '\n';
+}
+
+int main() {
+    const int n = 5;
+
+    // Dynamically allocate array of n strings
+    std::string* names = new std::string[n];
+
+    // Populate using pointer notation (no [])
+    *(names + 0) = "Janet";
+    *(names + 1) = "Jeffe";
+    *(names + 2) = "Jin";
+    *(names + 3) = "Joe";
+    *(names + 4) = "Junio";
+
+    std::cout << "Original array: ";
+    displayArray(names, n);
+
+    // Reverse in place
+    names = reverseArray(names, n);
+
+    std::cout << "Reversed array: ";
+    displayArray(names, n);
+
+    // Clean up
+    delete[] names;
+    names = nullptr;
+
+    return 0;
+}
